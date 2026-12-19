@@ -1,0 +1,202 @@
+/* Tokens ------------------------------------------------------------- */
+:root {
+  --paper: #F4F6F3;     /* cool drawing paper */
+  --ink: #1E2A30;       /* slate drafting ink */
+  --muted: #56666C;
+  --pipe: #0E7C6B;      /* process-line teal */
+  --hot: #C29226;       /* gold-medal amber, marks only */
+  --hot-ink: #7D5C12;   /* amber dark enough for text */
+  --grid: #DCE3DF;
+
+  --sans: var(--font-plex), 'Arial Narrow', sans-serif;
+  --serif: var(--font-serif), Georgia, serif;
+
+  /* Type scale, ratio ~1.25 */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3rem;
+  --step-2: 1.65rem;
+  --step-4: clamp(2.6rem, 6vw + 1rem, 4.75rem);
+
+  --measure: 64ch;
+  --rail: 14rem;
+  --gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+}
+
+a { color: var(--pipe); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--pipe); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3 { font-family: var(--sans); line-height: 1.15; margin: 0; }
+h3 { font-size: var(--step-0); font-weight: 600; margin: 1.75rem 0 0.5rem; }
+p { margin: 0; }
+
+.skip {
+  position: absolute; left: 1rem; top: -3rem;
+  background: var(--ink); color: var(--paper); padding: 0.5rem 0.75rem;
+  font-family: var(--sans); z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+/* Top bar ------------------------------------------------------------ */
+.top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  max-width: 72rem; margin: 0 auto; padding: 1.25rem var(--gap);
+  font-family: var(--sans); font-size: var(--step--1);
+}
+.top-name { font-weight: 600; }
+.top-mail { font-weight: 500; }
+
+/* Hero: name set like a drawing title, flow diagram on graph paper ---- */
+.hero {
+  max-width: 72rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) var(--gap) 0;
+}
+.hero h1 {
+  font-size: var(--step-4);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-stretch: condensed;
+}
+.cred { font-weight: 400; color: var(--muted); }
+.role {
+  font-family: var(--sans); font-size: var(--step-1); color: var(--muted);
+  margin-top: 0.6rem; max-width: 40ch; line-height: 1.35;
+}
+
+.pfd {
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background-color: #FAFBF9;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: -1px -1px;
+}
+.pfd-scroll { overflow-x: auto; padding: 1.5rem 0 0.5rem; }
+.pfd svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.pfd figcaption {
+  font-size: var(--step--1); color: var(--muted); padding: 0.75rem 0 1rem;
+  max-width: var(--measure); font-style: italic;
+}
+
+.pipe { fill: none; stroke: var(--pipe); stroke-width: 3; stroke-linejoin: round; }
+.pipe-dashed { stroke-dasharray: 8 6; }
+.pfd-arrowhead { fill: var(--pipe); }
+.unit rect, .unit circle { fill: #FFFFFF; stroke: var(--ink); stroke-width: 2; }
+.tray { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.tag rect { fill: #FFFFFF; stroke: var(--pipe); stroke-width: 1.5; }
+.tag text { font-family: var(--sans); font-size: 13px; font-weight: 600; fill: var(--pipe); text-anchor: middle; }
+.medal circle { fill: var(--hot); stroke: var(--hot-ink); stroke-width: 1.5; }
+.medal text { font-family: var(--sans); font-size: 11px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.unit-name { font-family: var(--sans); font-size: 15px; font-weight: 600; fill: var(--ink); }
+.unit-sub { font-family: var(--sans); font-size: 13px; fill: var(--muted); }
+.product { fill: var(--pipe); }
+
+/* The one motion moment: process lines fill on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .pipe:not(.pipe-dashed) {
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: flow 0.7s ease-out forwards;
+  }
+  .pipe.pipe-2 { animation-delay: 0.45s; }
+  .pipe.pipe-3 { animation-delay: 0.9s; }
+  .pipe.pipe-4 { animation-delay: 1.35s; }
+  .pipe-dashed { opacity: 0; animation: appear 0.5s ease-out 1.9s forwards; }
+}
+@keyframes flow { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+
+/* Content blocks: section name in a left rail ------------------------- */
+main { padding-bottom: 4rem; }
+
+.block {
+  max-width: 72rem; margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gap) 0;
+  display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: var(--gap);
+}
+.block h2 {
+  font-size: var(--step-1); font-weight: 600;
+  padding-top: 0.3rem; border-top: 3px solid var(--pipe);
+  align-self: start;
+}
+.block-body { max-width: var(--measure); }
+.block-body > h3:first-child { margin-top: 0; }
+
+.lede { font-size: var(--step-1); line-height: 1.5; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: 2.5rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 0.3rem 0; border-bottom: 1px solid var(--grid); }
+.plain.spaced li { padding: 0.6rem 0; }
+
+.muted { color: var(--muted); }
+
+/* Dated rows: year in its own column, like a revision table */
+.rows { list-style: none; margin: 0; padding: 0; }
+.row {
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem;
+  padding: 0.85rem 0; border-bottom: 1px solid var(--grid);
+}
+.row:first-child { border-top: 1px solid var(--grid); }
+.row-year {
+  font-family: var(--sans); font-weight: 600; color: var(--pipe);
+  font-variant-numeric: tabular-nums; padding-top: 0.1rem;
+}
+.row h3 { margin: 0 0 0.2rem; font-size: var(--step-0); }
+.paper-title { font-weight: 600; line-height: 1.45; margin-bottom: 0.2rem; }
+
+.honour {
+  display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem;
+  font-size: var(--step--1); font-weight: 600; color: var(--hot-ink);
+  background: #F6EBCB; border: 1px solid var(--hot); border-radius: 999px;
+  vertical-align: 0.1em;
+}
+
+/* Footer as an engineering drawing title block ------------------------ */
+.titleblock {
+  max-width: 72rem; margin: 0 auto 2.5rem;
+  padding: 0 var(--gap);
+  display: grid; grid-template-columns: 2fr 1.4fr 1fr;
+  font-family: var(--sans);
+}
+.tb-cell {
+  border: 1px solid var(--ink); margin: 0 -1px -1px 0;
+  padding: 0.6rem 0.85rem; display: flex; flex-direction: column; gap: 0.15rem;
+  background: #FFFFFF;
+}
+.tb-wide { grid-row: span 2; justify-content: flex-end; }
+.tb-label { font-size: 0.75rem; color: var(--muted); }
+.tb-value { font-size: var(--step--1); font-weight: 500; overflow-wrap: anywhere; }
+.tb-name { font-size: var(--step-2); font-weight: 600; line-height: 1.1; }
+
+/* Small screens ------------------------------------------------------ */
+@media (max-width: 760px) {
+  .block { grid-template-columns: 1fr; gap: 1rem; }
+  .block h2 { justify-self: start; }
+  .titleblock { grid-template-columns: 1fr 1fr; }
+  .tb-wide { grid-column: 1 / -1; grid-row: auto; }
+  .row { grid-template-columns: 4.25rem minmax(0, 1fr); }
+}
+
+@media print {
+  .top-mail, .skip { display: none; }
+  .pfd { background: none; }
+  .block { break-inside: avoid; }
+}
