@@ -1,6 +1,13 @@
 import profile from '../lib/profile';
 import FlowDiagram from '../components/FlowDiagram';
 
+const NAV = [
+  ['experience', 'Experience'],
+  ['expertise', 'Expertise'],
+  ['education', 'Education'],
+  ['publications', 'Publications'],
+];
+
 function Section({ id, title, children }) {
   return (
     <section className="block" id={id} aria-labelledby={`${id}-h`}>
@@ -31,13 +38,21 @@ function PlainList({ items, spaced = false }) {
 
 export default function Home() {
   const p = profile;
+  const current = p.experience.find((x) => x.current);
 
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
         <span className="top-name">{p.name}</span>
-        <a className="top-mail" href={`mailto:${p.email}`}>Email me</a>
+        <nav aria-label="Sections">
+          <ul className="top-nav">
+            {NAV.map(([id, label]) => (
+              <li key={id}><a href={`#${id}`}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <a className="top-mail" href={`mailto:${p.email}`}>Contact</a>
       </header>
 
       <main id="main">
@@ -46,33 +61,48 @@ export default function Home() {
             {p.name}
             <span className="cred">, {p.credentials}</span>
           </h1>
-          <p className="role">{p.role}. {p.location}.</p>
+          <p className="role">
+            <span className="role-now">{current.title}, {current.institute.split(',')[0]}</span>
+            <span className="role-rest">{p.discipline}. {p.location}.</span>
+          </p>
           <FlowDiagram profile={p} />
         </div>
 
-        <Section id="teaching" title="Teaching and research">
-          <p className="lede">{p.objective}</p>
-          <div className="split">
-            <div>
-              <h3>Research areas</h3>
-              <PlainList items={p.research} />
-            </div>
-            <div>
-              <h3>Subjects I teach</h3>
-              <PlainList items={p.teaching} />
-            </div>
-          </div>
+        <Section id="profile" title="Profile">
+          <p className="lede">{p.summary}</p>
         </Section>
 
         <Section id="experience" title="Experience">
           <ol className="rows">
             {p.experience.map((x) => (
               <Row key={x.title} year={x.years}>
-                <h3>{x.title}, {x.department}</h3>
-                <p>{x.institute}. {x.period}.</p>
+                <h3>
+                  {x.title}
+                  {x.current && <span className="badge badge-now">Current</span>}
+                </h3>
+                <p className="row-org">{x.department}. {x.institute}.</p>
+                <p className="muted">{x.period}</p>
+                {x.responsibilities && (
+                  <ul className="duties">
+                    {x.responsibilities.map((r) => <li key={r}>{r}</li>)}
+                  </ul>
+                )}
               </Row>
             ))}
           </ol>
+        </Section>
+
+        <Section id="expertise" title="Expertise">
+          <div className="split">
+            <div>
+              <h3>Research areas</h3>
+              <PlainList items={p.research} />
+            </div>
+            <div>
+              <h3>Subjects taught</h3>
+              <PlainList items={p.teaching} />
+            </div>
+          </div>
         </Section>
 
         <Section id="education" title="Education">
@@ -81,7 +111,7 @@ export default function Home() {
               <Row key={e.degree} year={e.year}>
                 <h3>
                   {e.degree}
-                  {e.honour && <span className="honour">{e.honour}</span>}
+                  {e.honour && <span className="badge badge-gold">{e.honour}</span>}
                 </h3>
                 <p>{e.institute}. Scored {e.score}.</p>
               </Row>
@@ -89,7 +119,7 @@ export default function Home() {
           </ol>
         </Section>
 
-        <Section id="plant" title="Projects and plant training">
+        <Section id="plant" title="Projects and industrial training">
           <h3>Projects</h3>
           <PlainList
             spaced
@@ -151,17 +181,15 @@ export default function Home() {
           </ol>
         </Section>
 
-        <Section id="more" title="Skills and languages">
+        <Section id="skills" title="Skills and languages">
           <div className="split">
             <div>
-              <h3>Skills</h3>
+              <h3>Professional skills</h3>
               <PlainList items={p.skills} />
             </div>
             <div>
               <h3>Languages</h3>
               <PlainList items={p.languages} />
-              <h3>Outside the classroom</h3>
-              <PlainList items={p.outside} />
             </div>
           </div>
         </Section>
@@ -173,20 +201,20 @@ export default function Home() {
           <span className="tb-value tb-name">{p.name}, {p.credentials}</span>
         </div>
         <div className="tb-cell">
-          <span className="tb-label">Discipline</span>
-          <span className="tb-value">Chemical and petrochemical engineering</span>
+          <span className="tb-label">Current role</span>
+          <span className="tb-value">{current.title}, {current.institute.split(',')[0]}</span>
         </div>
         <div className="tb-cell">
           <span className="tb-label">Location</span>
           <span className="tb-value">{p.location}</span>
         </div>
         <div className="tb-cell">
-          <span className="tb-label">Contact</span>
-          <span className="tb-value"><a href={`mailto:${p.email}`}>{p.email}</a></span>
+          <span className="tb-label">Discipline</span>
+          <span className="tb-value">Chemical and petrochemical engineering</span>
         </div>
         <div className="tb-cell">
-          <span className="tb-label">Seeking</span>
-          <span className="tb-value">Faculty position</span>
+          <span className="tb-label">Contact</span>
+          <span className="tb-value"><a href={`mailto:${p.email}`}>{p.email}</a></span>
         </div>
       </footer>
     </>

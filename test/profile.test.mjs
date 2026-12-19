@@ -53,4 +53,11 @@ test('hero diagram has the stages it needs', () => {
   assert.ok(profile.education.find((e) => e.degree.startsWith('B.Tech') && e.honour));
   assert.ok(profile.education.find((e) => e.degree.startsWith('M.Tech')));
   assert.ok(profile.experience.every((x) => x.years));
+  assert.equal(profile.experience.filter((x) => x.current).length, 1, 'exactly one current role');
+  assert.ok(profile.experience.find((x) => !x.current), 'a previous teaching role');
+});
+
+test('current role is listed first', () => {
+  assert.equal(profile.experience[0].current, true);
+  assert.match(profile.experience[0].title, /Training and Placement Officer/);
 });

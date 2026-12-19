@@ -54,12 +54,20 @@ p { margin: 0; }
 
 /* Top bar ------------------------------------------------------------ */
 .top {
-  display: flex; justify-content: space-between; align-items: baseline;
+  display: flex; align-items: baseline; gap: 2rem;
   max-width: 72rem; margin: 0 auto; padding: 1.25rem var(--gap);
   font-family: var(--sans); font-size: var(--step--1);
+  border-bottom: 1px solid var(--grid);
 }
-.top-name { font-weight: 600; }
-.top-mail { font-weight: 500; }
+.top-name { font-weight: 600; margin-right: auto; }
+.top-nav { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
+.top-nav a { color: var(--ink); text-decoration: none; }
+.top-nav a:hover { color: var(--pipe); text-decoration: underline; }
+.top-mail {
+  font-weight: 600; color: var(--paper); background: var(--pipe);
+  padding: 0.35rem 0.9rem; border-radius: 3px; text-decoration: none;
+}
+.top-mail:hover { background: #0A6355; }
 
 /* Hero: name set like a drawing title, flow diagram on graph paper ---- */
 .hero {
@@ -73,9 +81,11 @@ p { margin: 0; }
 }
 .cred { font-weight: 400; color: var(--muted); }
 .role {
-  font-family: var(--sans); font-size: var(--step-1); color: var(--muted);
-  margin-top: 0.6rem; max-width: 40ch; line-height: 1.35;
+  font-family: var(--sans); font-size: var(--step-1);
+  margin-top: 0.75rem; line-height: 1.35;
 }
+.role-now { display: block; font-weight: 600; color: var(--pipe); }
+.role-rest { display: block; color: var(--muted); }
 
 .pfd {
   margin: clamp(2rem, 5vw, 3.5rem) 0 0;
@@ -89,15 +99,17 @@ p { margin: 0; }
   background-position: -1px -1px;
 }
 .pfd-scroll { overflow-x: auto; padding: 1.5rem 0 0.5rem; }
-.pfd svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.pfd svg { display: block; width: 100%; min-width: 800px; height: auto; }
 .pfd figcaption {
   font-size: var(--step--1); color: var(--muted); padding: 0.75rem 0 1rem;
   max-width: var(--measure); font-style: italic;
 }
 
 .pipe { fill: none; stroke: var(--pipe); stroke-width: 3; stroke-linejoin: round; }
-.pipe-dashed { stroke-dasharray: 8 6; }
 .pfd-arrowhead { fill: var(--pipe); }
+.unit-current rect { stroke: var(--pipe); stroke-width: 3; }
+.tag-now rect { fill: #F6EBCB; stroke: var(--hot); }
+.tag-now text { fill: var(--hot-ink); }
 .unit rect, .unit circle { fill: #FFFFFF; stroke: var(--ink); stroke-width: 2; }
 .tray { stroke: var(--ink); stroke-width: 1.5; fill: none; }
 .tag rect { fill: #FFFFFF; stroke: var(--pipe); stroke-width: 1.5; }
@@ -110,17 +122,16 @@ p { margin: 0; }
 
 /* The one motion moment: process lines fill on load. */
 @media (prefers-reduced-motion: no-preference) {
-  .pipe:not(.pipe-dashed) {
+  .pipe {
     stroke-dasharray: 1; stroke-dashoffset: 1;
-    animation: flow 0.7s ease-out forwards;
+    animation: flow 0.6s ease-out forwards;
   }
-  .pipe.pipe-2 { animation-delay: 0.45s; }
-  .pipe.pipe-3 { animation-delay: 0.9s; }
-  .pipe.pipe-4 { animation-delay: 1.35s; }
-  .pipe-dashed { opacity: 0; animation: appear 0.5s ease-out 1.9s forwards; }
+  .pipe.pipe-2 { animation-delay: 0.4s; }
+  .pipe.pipe-3 { animation-delay: 0.8s; }
+  .pipe.pipe-4 { animation-delay: 1.2s; }
+  .pipe.pipe-5, .pipe.pipe-6 { animation-delay: 1.6s; }
 }
 @keyframes flow { to { stroke-dashoffset: 0; } }
-@keyframes appear { to { opacity: 1; } }
 
 /* Content blocks: section name in a left rail ------------------------- */
 main { padding-bottom: 4rem; }
@@ -162,12 +173,19 @@ main { padding-bottom: 4rem; }
 .row h3 { margin: 0 0 0.2rem; font-size: var(--step-0); }
 .paper-title { font-weight: 600; line-height: 1.45; margin-bottom: 0.2rem; }
 
-.honour {
-  display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem;
-  font-size: var(--step--1); font-weight: 600; color: var(--hot-ink);
-  background: #F6EBCB; border: 1px solid var(--hot); border-radius: 999px;
+.row-org { font-weight: 500; }
+
+.duties { margin: 0.6rem 0 0; padding-left: 1.1rem; }
+.duties li { margin: 0.3rem 0; padding-left: 0.2rem; }
+.duties li::marker { color: var(--pipe); }
+
+.badge {
+  display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.55rem;
+  font-size: var(--step--1); font-weight: 600; border-radius: 999px;
   vertical-align: 0.1em;
 }
+.badge-gold { color: var(--hot-ink); background: #F6EBCB; border: 1px solid var(--hot); }
+.badge-now { color: #0A5C50; background: #DDF0EC; border: 1px solid var(--pipe); }
 
 /* Footer as an engineering drawing title block ------------------------ */
 .titleblock {
@@ -188,6 +206,7 @@ main { padding-bottom: 4rem; }
 
 /* Small screens ------------------------------------------------------ */
 @media (max-width: 760px) {
+  .top nav { display: none; }
   .block { grid-template-columns: 1fr; gap: 1rem; }
   .block h2 { justify-self: start; }
   .titleblock { grid-template-columns: 1fr 1fr; }

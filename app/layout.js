@@ -18,10 +18,10 @@ const serif = Source_Serif_4({
 });
 
 export const metadata = {
-  title: `${profile.name}, ${profile.credentials} | Chemical and petrochemical engineering`,
+  title: `${profile.name}, ${profile.credentials} | ${profile.currentRole}`,
   description:
-    `${profile.name}: chemical and petrochemical engineering educator. B.Tech Petrochemical Technology gold medalist, ` +
-    'M.Tech Chemical Engineering, research in extraction, biofuels and wastewater treatment.',
+    `${profile.name}: ${profile.currentRole}, responsible for corporate and alumni relationships. ` +
+    'Former Assistant Professor of Petrochemical Engineering, B.Tech gold medalist, M.Tech Chemical Engineering.',
 };
 
 export default function RootLayout({ children }) {
