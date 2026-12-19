@@ -1,3 +1,4 @@
+// Test commit: checks that a push to main triggers a Vercel deployment.
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
